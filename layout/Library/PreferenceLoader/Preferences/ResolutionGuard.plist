@@ -11,7 +11,7 @@
 		<key>detail</key>
 		<string>RGRootListController</string>
 		<key>icon</key>
-		<string>ResolutionGuard.png</string>
+		<string>ResolutionGuardIcon@3x.png</string>
 		<key>isController</key>
 		<true/>
 		<key>label</key>

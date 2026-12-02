@@ -59,8 +59,10 @@
 			<key>validTitles</key>
 			<array>
 				<string>本机原生分辨率</string>
-				<string>iPhone 15 / 15 Pro / 16 · 2556×1179</string>
-				<string>iPhone 15 Plus / 15 Pro Max / 16 Plus · 2796×1290</string>
+				<string>iPhone 14 · 2532×1170</string>
+				<string>iPhone 14 Pro / 15 / 15 Pro / 16 · 2556×1179</string>
+				<string>iPhone 14 Plus · 2778×1284</string>
+				<string>iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus · 2796×1290</string>
 				<string>iPhone 16 Pro / 17 / 17 Pro / 18 Pro · 2622×1206</string>
 				<string>iPhone 16 Pro Max / 17 Pro Max / 18 Pro Max · 2868×1320</string>
 				<string>iPhone 17 Air / Air · 2736×1260</string>
@@ -68,7 +70,9 @@
 			<key>validValues</key>
 			<array>
 				<string>original</string>
+				<string>2532x1170</string>
 				<string>2556x1179</string>
+				<string>2778x1284</string>
 				<string>2796x1290</string>
 				<string>2622x1206</string>
 				<string>2868x1320</string>

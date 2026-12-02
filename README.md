@@ -1,16 +1,18 @@
 # ResolutionGuard（分辨率守护 · RootHide 隐根版）
 
 面向 **iPhone 14 Pro / A16 / iOS 16.2 / RootHide 越狱** 的分辨率守护 tweak。
-默认跟随**本机原生分辨率**，不强制指定目标；面板可选择 iPhone 15 / 16 / 17 / 18 系列机型预设（同分辨率已合并）。
+默认跟随**本机原生分辨率**，不强制指定目标；面板可选择 iPhone 14 / 15 / 16 / 17 / 18 系列机型预设（同分辨率已合并）。
 
-> 当前版本 **1.4.0**（B 版常驻 hook 守护 + 多预设）。旧版 1.2.4 事件驱动实现见独立仓库。
+> 当前版本 **1.4.1**（B 版常驻 hook 守护 + 多预设）。旧版 1.2.4 事件驱动实现见独立仓库。
 
 ## 预设分辨率（竖屏 高×宽，同分辨率合并）
 
 | 预设值 | 机型 | 分辨率 |
 | --- | --- | --- |
-| `2556x1179` | iPhone 15 / 15 Pro / 16 | 2556×1179 |
-| `2796x1290` | iPhone 15 Plus / 15 Pro Max / 16 Plus | 2796×1290 |
+| `2532x1170` | iPhone 14 | 2532×1170 |
+| `2556x1179` | iPhone 14 Pro / 15 / 15 Pro / 16 | 2556×1179 |
+| `2778x1284` | iPhone 14 Plus | 2778×1284 |
+| `2796x1290` | iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus | 2796×1290 |
 | `2622x1206` | iPhone 16 Pro / 17 / 17 Pro / 18 Pro | 2622×1206 |
 | `2868x1320` | iPhone 16 Pro Max / 17 Pro Max / 18 Pro Max | 2868×1320 |
 | `2736x1260` | iPhone 17 Air / Air | 2736×1260 |
@@ -44,7 +46,8 @@ ResolutionGuard-CI/
 │   ├── RGRootListController.h/.m
 │   ├── Root.plist
 │   ├── Info.plist
-│   └── ResolutionGuard.png         # 设置面板图标
+│   ├── ResolutionGuardIcon@2x.png   # 设置面板图标 58×58
+│   └── ResolutionGuardIcon@3x.png  # 设置面板图标 87×87
 └── layout/Library/PreferenceLoader/Preferences/ResolutionGuard.plist
 ```
 

@@ -16,6 +16,6 @@ ResolutionGuardPrefs_INSTALL_PATH = /Library/PreferenceBundles
 ResolutionGuardPrefs_CFLAGS = -fobjc-arc -I../Include -I../Tweak/ResolutionGuard
 ResolutionGuardPrefs_FRAMEWORKS = UIKit
 ResolutionGuardPrefs_LDFLAGS = -undefined dynamic_lookup
-ResolutionGuardPrefs_RESOURCE_FILES = Root.plist Info.plist ResolutionGuard.png
+ResolutionGuardPrefs_RESOURCE_FILES = Root.plist Info.plist ResolutionGuardIcon@2x.png ResolutionGuardIcon@3x.png
 
 include $(THEOS_MAKE_PATH)/bundle.mk

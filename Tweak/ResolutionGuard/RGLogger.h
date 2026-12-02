@@ -1,7 +1,7 @@
 #import <Foundation/Foundation.h>
 
 // 出包时同步更新：control Version、Preferences/Info.plist、面板版本显示。
-#define RG_VERSION @"1.4.0"
+#define RG_VERSION @"1.4.1"
 
 NS_ASSUME_NONNULL_BEGIN
 

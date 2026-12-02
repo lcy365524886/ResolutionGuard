@@ -13,11 +13,17 @@ static NSArray<NSDictionary *> *RGPresetTable(void) {
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         table = @[
+            @{ @"value": @"2532x1170",
+               @"title": @"iPhone 14 · 2532×1170",
+               @"height": @(2532), @"width": @(1170) },
             @{ @"value": @"2556x1179",
-               @"title": @"iPhone 15 / 15 Pro / 16 · 2556×1179",
+               @"title": @"iPhone 14 Pro / 15 / 15 Pro / 16 · 2556×1179",
                @"height": @(2556), @"width": @(1179) },
+            @{ @"value": @"2778x1284",
+               @"title": @"iPhone 14 Plus · 2778×1284",
+               @"height": @(2778), @"width": @(1284) },
             @{ @"value": @"2796x1290",
-               @"title": @"iPhone 15 Plus / 15 Pro Max / 16 Plus · 2796×1290",
+               @"title": @"iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus · 2796×1290",
                @"height": @(2796), @"width": @(1290) },
             @{ @"value": @"2622x1206",
                @"title": @"iPhone 16 Pro / 17 / 17 Pro / 18 Pro · 2622×1206",
