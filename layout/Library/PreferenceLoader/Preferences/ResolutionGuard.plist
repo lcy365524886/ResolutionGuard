@@ -10,6 +10,8 @@
 		<string>PSLinkCell</string>
 		<key>detail</key>
 		<string>RGRootListController</string>
+		<key>icon</key>
+		<string>ResolutionGuard.png</string>
 		<key>isController</key>
 		<true/>
 		<key>label</key>

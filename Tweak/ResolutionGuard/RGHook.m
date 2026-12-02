@@ -15,8 +15,10 @@ typedef CFIndex (*GetAppIntegerFn)(CFStringRef, CFStringRef, id, Boolean *);
 static GetAppIntegerFn orig_GetAppInteger = NULL;
 
 // 内存缓存：hook 回调可能被高频触发，避免每次都拷贝偏好。
-static BOOL gProMaxSelected = YES;
+static BOOL gHasTarget = NO;
 static BOOL gGuardEnabled = YES;
+static NSInteger gTargetHeight = 0;
+static NSInteger gTargetWidth = 0;
 // 诊断日志限频：仅记录前若干次命中，避免高频读取刷爆日志。
 static NSUInteger gHitLogBudget = 8;
 
@@ -27,8 +29,10 @@ static BOOL shouldLogHit(void) {
 }
 
 static void RGHookRefreshCache(void) {
-    gProMaxSelected = [RGPreferences isProMaxSelected];
+    gHasTarget = [RGPreferences hasTargetSelected];
     gGuardEnabled = [RGPreferences guardEnabled];
+    gTargetHeight = [RGPreferences targetHeight];
+    gTargetWidth = [RGPreferences targetWidth];
 }
 
 static CFIndex HookGetAppInteger(CFStringRef key,
@@ -37,16 +41,16 @@ static CFIndex HookGetAppInteger(CFStringRef key,
                                   Boolean *exists) {
     if (applicationID &&
         CFStringCompare(applicationID, (__bridge CFStringRef)kGraphicsDomain, 0) == kCFCompareEqualTo) {
-        if (gProMaxSelected && gGuardEnabled) {
+        if (gHasTarget && gGuardEnabled) {
             if (CFStringCompare(key, CFSTR("canvas_height"), 0) == kCFCompareEqualTo) {
                 if (exists) *exists = true;
-                if (shouldLogHit()) RGLog(@"hook canvas_height -> 2796");
-                return 2796;
+                if (shouldLogHit()) RGLog(@"hook canvas_height -> %ld", (long)gTargetHeight);
+                return gTargetHeight;
             }
             if (CFStringCompare(key, CFSTR("canvas_width"), 0) == kCFCompareEqualTo) {
                 if (exists) *exists = true;
-                if (shouldLogHit()) RGLog(@"hook canvas_width -> 1290");
-                return 1290;
+                if (shouldLogHit()) RGLog(@"hook canvas_width -> %ld", (long)gTargetWidth);
+                return gTargetWidth;
             }
         }
     }
@@ -64,7 +68,8 @@ static CFIndex HookGetAppInteger(CFStringRef key,
         return;
     }
     hookFn(sym, (void *)HookGetAppInteger, (void **)&orig_GetAppInteger);
-    RGLog(@"RGHook installed v%@ sym=%p", RG_VERSION, sym);
+    RGLog(@"RGHook installed v%@ sym=%p target=%ldx%ld",
+          RG_VERSION, sym, (long)gTargetHeight, (long)gTargetWidth);
 }
 
 + (void)refreshCache {

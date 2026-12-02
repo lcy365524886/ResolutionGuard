@@ -13,9 +13,9 @@ ResolutionGuardPrefs_INSTALL_PATH = /Library/PreferenceBundles
 # 编译期类型来自 ../Include/Preferences/Preferences.h 桩头。父类 ObjC 强链接符号
 # （OBJC_CLASS/METACLASS/IVAR）在链接期转为动态查找，运行时由 PreferenceLoader
 # 注入到 Preferences 进程的真实 Preferences.framework 解析。
-ResolutionGuardPrefs_CFLAGS = -fobjc-arc -I../Include
+ResolutionGuardPrefs_CFLAGS = -fobjc-arc -I../Include -I../Tweak/ResolutionGuard
 ResolutionGuardPrefs_FRAMEWORKS = UIKit
 ResolutionGuardPrefs_LDFLAGS = -undefined dynamic_lookup
-ResolutionGuardPrefs_RESOURCE_FILES = Root.plist Info.plist
+ResolutionGuardPrefs_RESOURCE_FILES = Root.plist Info.plist ResolutionGuard.png
 
 include $(THEOS_MAKE_PATH)/bundle.mk

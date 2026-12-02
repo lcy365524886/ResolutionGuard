@@ -1,4 +1,5 @@
 #import "RGRootListController.h"
+#import "RGLogger.h"
 #import <UIKit/UIKit.h>
 #import <CoreFoundation/CoreFoundation.h>
 
@@ -9,8 +10,7 @@ static NSString *const kRefreshCacheNotification = @"com.lcy.resolutionguard.ref
 static NSString *const kGraphicsPath =
     @"/private/var/mobile/Library/Preferences/com.apple.iokit.IOMobileGraphicsFamily.plist";
 
-static NSString *const kSelectionOriginal   = @"original";
-static NSString *const kSelectionProMax     = @"iphone14promax";
+static NSString *const kSelectionOriginal = @"original";
 
 @implementation RGRootListController
 
@@ -29,7 +29,7 @@ static NSString *const kSelectionProMax     = @"iphone14promax";
     CFTypeRef ref = CFPreferencesCopyAppValue((__bridge CFStringRef)key, (__bridge CFStringRef)kDomain);
     id value = (__bridge_transfer id)ref;
     if ([key isEqualToString:@"selection"] && ![value isKindOfClass:NSString.class]) {
-        return kSelectionProMax;
+        return kSelectionOriginal; // 默认本机原生
     }
     if ([key isEqualToString:@"guardEnabled"]) {
         return [value isKindOfClass:NSNumber.class] ? value : @(YES);
@@ -47,8 +47,8 @@ static NSString *const kSelectionProMax     = @"iphone14promax";
 
     if ([key isEqualToString:@"selection"]) {
         NSString *selection = [value isKindOfClass:NSString.class] ? value : kSelectionOriginal;
-        NSString *note = [selection isEqualToString:kSelectionProMax]
-            ? kApplyNowNotification : kRestoreNowNotification;
+        NSString *note = [selection isEqualToString:kSelectionOriginal]
+            ? kRestoreNowNotification : kApplyNowNotification;
         CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
             (__bridge CFStringRef)note, NULL, NULL, YES);
     } else if ([key isEqualToString:@"guardEnabled"]) {
@@ -60,7 +60,7 @@ static NSString *const kSelectionProMax     = @"iphone14promax";
 #pragma mark - 状态显示
 
 - (NSString *)bundleVersion:(PSSpecifier *)specifier {
-    return @"1.3.0";
+    return RG_VERSION;
 }
 
 - (NSString *)currentResolution:(PSSpecifier *)specifier {

@@ -46,17 +46,21 @@ static NSString *const RGRefreshCacheNotification = @"com.lcy.resolutionguard.re
 
 #pragma mark - 立即动作（面板 / 通知触发）
 
-- (void)applyProMax {
+- (void)applySelectedPreset {
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-        [RGPreferences setSelection:RGSelectionProMax];
-        [RGPreferences setGuardEnabled:YES];
         [RGHook refreshCache];
 
-        NSInteger h = [RGPreferences proMaxHeight];
-        NSInteger w = [RGPreferences proMaxWidth];
+        if (![RGPreferences hasTargetSelected]) {
+            // 选的是本机原生：还原配置，不写目标分辨率。
+            [self restoreOriginal];
+            return;
+        }
+
+        NSInteger h = [RGPreferences targetHeight];
+        NSInteger w = [RGPreferences targetWidth];
         NSError *error = nil;
         BOOL ok = [RGResolution applyHeight:h width:w error:&error];
-        RGLog(@"applyProMax result=%d %ldx%ld error=%@",
+        RGLog(@"applySelectedPreset result=%d %ldx%ld error=%@",
               ok, (long)h, (long)w, error.localizedDescription ?: @"nil");
     });
 }
@@ -79,7 +83,7 @@ static void RGGuardNotificationCallback(CFNotificationCenterRef center, void *ob
     RGProvider *provider = (__bridge RGProvider *)observer;
     NSString *note = (__bridge NSString *)name;
     if ([note isEqualToString:RGApplyNowNotification]) {
-        [provider applyProMax];
+        [provider applySelectedPreset];
     } else if ([note isEqualToString:RGRestoreNowNotification]) {
         [provider restoreOriginal];
     } else if ([note isEqualToString:RGRefreshCacheNotification]) {
