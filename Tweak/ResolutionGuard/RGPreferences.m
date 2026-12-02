@@ -81,10 +81,10 @@ static void _RGSetObject(NSString *key, id _Nullable value) {
 
 + (NSString *)selection {
     id v = _RGObject(@"selection");
-    if (![v isKindOfClass:NSString.class] || v.length == 0) {
-        return RGSelectionOriginal; // 默认本机原生，从本机读取，不强制指定目标。
-    }
-    return v;
+    if (![v isKindOfClass:NSString.class]) return RGSelectionOriginal;
+    NSString *s = (NSString *)v;
+    if (s.length == 0) return RGSelectionOriginal; // 默认本机原生，从本机读取，不强制指定目标。
+    return s;
 }
 
 + (void)setSelection:(NSString *)selection {
