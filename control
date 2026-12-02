@@ -2,7 +2,7 @@ Package: com.lcy.resolutionguard
 Name: ResolutionGuard
 Version: 1.4.1
 Architecture: iphoneos-arm64
-Description: 隐根(RootHide)分辨率守护插件；默认跟随本机原生分辨率，可选 iPhone 15/16/17/18 系列机型预设（同分辨率已合并）。选中预设立即生效；守护开启时 hook 系统画布尺寸取值链路常驻返回目标值，被其他工具还原后下次读取即自动恢复；选回本机原生则放行原值。不写系统文件、不杀进程、不做后台轮询。
+Description: 隐根(RootHide)分辨率守护插件；默认跟随本机原生分辨率，可选 iPhone 14/15/16/17/18 系列机型预设（同分辨率已合并）。选中预设立即生效；守护开启时 hook 系统画布尺寸取值链路常驻返回目标值，被其他工具还原后下次读取即自动恢复；选回本机原生则放行原值。不写系统文件、不杀进程、不做后台轮询。
 Maintainer: lcy
 Author: lcy
 Section: Tweaks

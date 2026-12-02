@@ -7,7 +7,7 @@ NSString *const RGSelectionOriginal = @"original";
 static NSString *const RGSelectionLegacyProMax = @"iphone14promax";
 
 // 分辨率预设表（竖屏 高×宽）。同分辨率的机型合并为一项。
-// 数据来源：Apple 官方技术规格（15/16/17/18 系列）。
+// 数据来源：Apple 官方技术规格（14/15/16/17/18 系列）。
 static NSArray<NSDictionary *> *RGPresetTable(void) {
     static NSArray *table;
     static dispatch_once_t once;
